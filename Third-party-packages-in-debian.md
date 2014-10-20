@@ -2,7 +2,7 @@ Introduction:
 
 Debian related packages are available in debian/ directory. Making debian packages differ for a first time package creation and modifying an existing package.
 
-Adding a new package:
+## Adding a new package:
 
 Following are the steps to add new packages to the repo:
 
@@ -53,7 +53,7 @@ Following are the steps to add new packages to the repo:
 9. commit the orig.tar.gz, .dsc and .debian.tar.gz file to github
 10. To push the package to ppa please refer to the packaging section
 
-Modifying an existing package:
+## Modifying an existing package:
 
 1. check out the third party repo, and go the the debian/<package-name>
 2. It should contain orig.tar.gz, .dsc and .debian.tar.gz files
@@ -69,7 +69,7 @@ Modifying an existing package:
 7. Follow step 8 in "Adding a new package section" to create new
        files and git add the new .dsc and .debian.tar.gz file
 
-Uploading package to PPA:
+## Uploading package to PPA:
 
 When the newly created package is tested it has to be uploaded to ppa. Before uploading files to PPA create GPG certificate. Set the shell variable, DEBSIGN_KEYID=Your_GPG_keyID </br>
 Here are the steps to upload a package:
