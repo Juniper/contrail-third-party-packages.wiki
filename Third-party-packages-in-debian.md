@@ -47,7 +47,8 @@ Following are the steps to add new packages to the repo:
      5. Describe the patch using _"dquilt header -e"_
 
 7. After making the changes include the revision number 1contrail1
-       by issuing _"dch -v version-revision"_
+       by issuing _"dch -v version-revision"_ eg., "dch -v 1.3.1-1contrail1"
+
 8. Issue _"dpkg-buildpackage -us -uc"_ to make sure the package 
         builds with your changes
    If successful this generates the following:
