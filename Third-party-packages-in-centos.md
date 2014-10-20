@@ -1,8 +1,12 @@
-# Introduction:
-This wiki goes over creating or updating third party packages
+# Introduction
+This wiki goes over creating or updating rpm third party packages required for contrail
 
-## Overview:
-The third party packages that are being built fall under 2 categories. packages which had to be modified(eg., ifmap-server) and packages for which rpms were not available (eg., pycassa). When performing updates, decision to update a package or not is made based on the version information mentioned in the spec file.
+## Overview
+The third party packages that are being built fall under 2 categories.
+* packages which had to be modified(eg., ifmap-server)
+* packages for which rpms were not available (eg., pycassa)
+
+When performing updates, decision to update a package or not is made based on the version information mentioned in the spec file.
 
 This is the convention we follow when creating versions:
 
@@ -11,7 +15,7 @@ This is the convention we follow when creating versions:
 
 [Try issuing rpm upgrade with the new package to make sure that the new package is recognised as the higher version]
 
-## Packages:
+## Packages
 
 Currently the following packages are maintained in this repo: 
 * ifmap-server 
@@ -27,7 +31,7 @@ Currently the following packages are maintained in this repo:
 * xmltodict
 
 
-## Repo Information: 
+## Repo Information
 
 This repo contains patches and specs for all the third party packages we are building. Along with that a Makefile is provided by which can build individual packages.
                   The files have been arranged such that when we choose to upstream a new package eg., ifmap-server, we can go to the upstream/rpm/ and copy the ifmap-folder contents to the cloned git@github.com:Juniper/rpms.git and raise a pull request.
