@@ -17,6 +17,13 @@ Following are the steps to add new packages to the repo:
     dh_make -f ../pkg-name.tar.gz
     The above command creates a debian folder inside the source and also 
     a orig.tar.gz file. Remove the orig.tar.gz file.
+   [If this command complains please use -p <package-name> option to 
+   override. For python packages this will be mandatory as they require
+   python prefix to the package name.
+   Eg., dh_make -p python-consistent-hash -f ../consistent-hash.tar.gz]
+   [ For python packages after debianizing using dh_make, follow the links
+     in https://wiki.debian.org/Python/Packaging to fix rules and control
+     file in case of dependency errors]
 
 5. To make the changes install a tool called quilt and follow setup 
    instructions:<br />
@@ -93,6 +100,8 @@ Following are the steps to add new packages to the repo:
 ## Uploading package to PPA:
 
 When the newly created package is tested it has to be uploaded to ppa. Before uploading files to PPA create GPG certificate. Set the shell variable, DEBSIGN_KEYID=Your_GPG_keyID </br>
+
+First build the package using pbuilder to capture any dependencies involved. Directly doing a "debuild" will not capture dependecies. </br>
 Here are the steps to upload a package:
 
 1. Checkout the repository 
