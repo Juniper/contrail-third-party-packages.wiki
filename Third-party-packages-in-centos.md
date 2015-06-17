@@ -10,10 +10,10 @@ When performing updates, decision to update a package or not is made based on th
 
 This is the convention we follow when creating versions:
 
-1. If we dont modify the third party package in any way, then append the string "0contrail" to the tag "Release" in the spec file 
+1. If we don't modify the third party package in any way, then append the string "0contrail" to the tag "Release" in the spec file 
 2. If we are modifying the third party packages then , append the string "contrail" to the tag "Release" in the spec file. [eg., if we added new patches to a third party package for the current release 3.0 then append string "3contrail" to the version tag in spec file].
 
-[Try issuing rpm upgrade with the new package to make sure that the new package is recognised as the higher version]
+[Try issuing rpm upgrade with the new package to make sure that the new package is recognized as the higher version]
 
 ## Packages
 
@@ -21,14 +21,19 @@ Currently the following packages are maintained in this repo:
 * ifmap-server 
 * python-bitarray 
 * python-bottle 
+* python-django-horizon 
 * python-geventhttpclient 
+* python-heatclient 
 * python-lxml 
 * python-pycassa 
+* python-pycrypto 
 * python-simplejson 
 * python-thrift 
 * python-zope-interface 
+* redis 
 * redis-py 
-* xmltodict
+* supervisor 
+* xmltodict 
 
 
 ## Repo Information
@@ -54,7 +59,7 @@ After installing mock, create user and grant sudo access useradd makerpm -G mock
 
 4. How to add a new package?
 
- If you have a spec file and/or diffs that you apply to an exisiting upstream package put that inside the $(SB_TOP)/upstream/rpm/specs/. Change the Make file in $(SB_TOP)/upstream/rpm and add a new target for the package added. The Make should have instructions to start the mock with the spec file and source file location. Use question 2 to debug the make failures.
+ If you have a spec file and/or diffs that you apply to an existing upstream package put that inside the $(SB_TOP)/upstream/rpm/specs/. Change the Make file in $(SB_TOP)/upstream/rpm and add a new target for the package added. The Make should have instructions to start the mock with the spec file and source file location. Use question 2 to debug the make failures.
 
 5. How to upstream a package?
 
