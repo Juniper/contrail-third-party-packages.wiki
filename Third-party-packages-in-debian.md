@@ -110,3 +110,10 @@ Here are the steps to upload a package:
 3. If this is the first time you are uploading the package to ppa then .orig.tar.gz file also has to be uploaded.    Issue _"dpkg-buildpackage -sa"_ (signs the files) 
 4. If this is modification to the existing package in ppa, then Issue _"dpkg-buildpackage -sd"_ (signs the files) 
 5. After the package gets built, Issue _"dput     ppa:https://launchpad.net/~opencontrail/+archive/ubuntu/ppa/-.changes"_
+
+FAQ:
+1) patches don't work with quilt. However manually patching a diff works ?
+Try changing the debian/sources/format 3.0 native.(Its quilt alternative)
+2) Dependencies not available in the repo listed in sources.list of the builder venv?
+You can add a new repo from which the dependency can be downloaded. Try looking at
+the package built with ./utils/pbuilderrc-cloud. We add a new repo.
