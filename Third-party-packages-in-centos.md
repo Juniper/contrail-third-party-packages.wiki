@@ -10,7 +10,7 @@ When performing updates, decision to update a package or not is made based on th
 
 This is the convention we follow when creating versions:
 
-1. If we don't modify the third party package in any way, then append the string "0contrail" to the tag "Release" in the spec file 
+1. If we don't modify the third party package in any way, then append the string "0contrail0" to the tag "Release" in the spec file 
 2. If we are modifying the third party packages then , append the string "contrail" to the tag "Release" in the spec file. [eg., if we added new patches to a third party package for the current release 3.0 then append string "3contrail" to the version tag in spec file].
 
 [Try issuing rpm upgrade with the new package to make sure that the new package is recognized as the higher version]
