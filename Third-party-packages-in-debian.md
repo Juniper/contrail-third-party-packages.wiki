@@ -1,6 +1,6 @@
 # Introduction:
 
-Debian related packages are available in debian/ directory. Making debian packages differ for a first time package creation and modifying an existing package. For debian packages we maintain ppa cache which builds the binary debian, based on the source (source.changes) pushed to it. We build the package with debuild mainly to capture dependencies before submitting to ppa. Once we are sure with the debian build directory, we make a source package and push to ppa. Following, lists procedure to make a debian directory and test with pbuilder.
+Debian related packages are available in debian/ directory. Making debian packages differ for a first time package creation and modifying an existing package. For debian packages we maintain ppa cache which builds the binary debian, based on the source (source.changes) pushed to it. We build the package with pdebuild mainly to capture dependencies before submitting to ppa. Once we are sure with the debian build directory, we make a source package and push to ppa. Following, lists procedure to make a debian directory and test with pdebuilder.
 
 ## Adding a new package:
 
@@ -77,7 +77,8 @@ Following are the steps to add new packages to the repo:
 
 10. Commit the SB/upstream/debian/<pkg-name>/<pkg-name-version> folder to github
 
-11. To push the package to ppa please refer to the packaging section
+11. To push the package to ppa please refer to the packaging section. This is needed for
+    contrail builds to pick your package. 
 
 ## Modifying an existing package:
 
@@ -99,17 +100,26 @@ Following are the steps to add new packages to the repo:
 
 ## Uploading package to PPA:
 
-When the newly created package is tested it has to be uploaded to ppa. Before uploading files to PPA create GPG certificate. Set the shell variable, DEBSIGN_KEYID=Your_GPG_keyID </br>
+When the newly created package is tested it has to be uploaded to ppa.Before uploading files to PPA create GPG certificate. 
+Create a PGP key following this link https://help.ubuntu.com/community/GnuPrivacyGuardHowto
+Set the shell variable, DEBSIGN_KEYID=Your_GPG_keyID </br>
 
 First build the package using pbuilder to capture any dependencies involved. Directly doing a "debuild" will not capture dependecies. </br>
+
+For the below step, its highly recommended to first test by pushing the source.changes file to your private PPA before attempting to push it to contrail-ppa [ppa requires each new push to it have a higher version than previous, hence the 
+recommendation]
+
 Here are the steps to upload a package:
 
 1. Checkout the repository 
 2. Issue _"make target"_.
 3. If build is successful, files will be available in SB/../BUILD/target-name/ 
-3. If this is the first time you are uploading the package to ppa then .orig.tar.gz file also has to be uploaded.    Issue _"dpkg-buildpackage -sa"_ (signs the files) 
-4. If this is modification to the existing package in ppa, then Issue _"dpkg-buildpackage -sd"_ (signs the files) 
-5. After the package gets built, Issue _"dput     ppa:https://launchpad.net/~opencontrail/+archive/ubuntu/ppa/-.changes"_
+4. Extract the orig.tgz file and place the working debian directory inside it.
+5. Build the source package by issuing following command inside the source directory, "debuild -S -sa"
+6. The above step should ask you to sign the package. If successful it generates a <pkg-name>.source.changes file
+   outside the directory. [Refer https://help.launchpad.net/Packaging/PPA/BuildingASourcePackage, for help]
+7. upload the above source.changes to PPA, with
+   dput ppa:opencontrail/ppa <source.changes>
 
 ## FAQ:
 *  Patches don't work with quilt. However manually patching a diff works ?
