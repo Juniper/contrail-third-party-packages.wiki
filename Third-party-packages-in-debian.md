@@ -1,6 +1,6 @@
 # Introduction:
 
-Debian related packages are available in debian/ directory. Making debian packages differ for a first time package creation and modifying an existing package.
+Debian related packages are available in debian/ directory. Making debian packages differ for a first time package creation and modifying an existing package. For debian packages we maintain ppa cache which builds the binary debian, based on the source (source.changes) pushed to it. We build the package with debuild mainly to capture dependencies before submitting to ppa. Once we are sure with the debian build directory, we make a source package and push to ppa. Following, lists procedure to make a debian directory and test with pbuilder.
 
 ## Adding a new package:
 
